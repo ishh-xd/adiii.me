@@ -173,5 +173,23 @@
 
 <!-- Link to your new external JavaScript file -->
 <script src="script.js"></script>
+
+<audio id="bg-music" src="your-audio.mp3" loop></audio>
+
+<script>
+  const audio = document.getElementById('bg-music');
+
+  // Attempt to play immediately on load
+  window.addEventListener('DOMContentLoaded', () => {
+    audio.play().catch(() => {
+      // If blocked by browser, play on the user's first click anywhere
+      document.addEventListener('click', () => {
+        audio.play();
+      }, { once: true });
+    });
+  });
+</script>
+
+
 </body>
               </html>
